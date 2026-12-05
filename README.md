@@ -19,7 +19,7 @@ Node 22+ only, standard library only, no network. The program is deterministic: 
 
 - **Lead — Pakistan mine attack (BBC):** eight killed, including three foreigners, and dozens held hostage after gunmen stormed the Reko Diq copper and gold mine camp in Balochistan; the Balochistan Liberation Front claimed the attack.
 - **US F-16 down near the Strait of Hormuz (CNN):** pilot rescued by an uncrewed drone boat; Washington suspects a missile strike, Iran blames friendly fire.
-- **Trump names Mike Waltz press secretary (AP):** the US ambassador to the UN takes the White House job from 1 January 2027.
+- **Mangione asks judge for 25-year maximum (The Guardian):** Luigi Mangione, who admitted killing UnitedHealthcare chief Brian Thompson, asked a US judge for no more than 25 years in prison; prosecutors are seeking life.
 - **26 killed in China tunnel fire (BBC):** a lorry fire in the Jikeng Tunnel, Fujian, trapped a bus in smoke; the driver was detained.
 - **Greece recovers 8,000 artefacts (The Guardian):** prehistoric finds taken from the Seidi Cave in 1941, thought lost for decades, returned by Germany.
 

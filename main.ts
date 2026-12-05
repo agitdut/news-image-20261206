@@ -281,7 +281,15 @@ function sceneMine(cv: Canvas, x: number, y: number, w: number, h: number): void
   cv.circle(x + w - 52, y + 30, 20, [240, 200, 90]);
   cv.tri(x, y + h, x + w * 0.34, y + h * 0.32, x + w * 0.62, y + h, [122, 96, 66]);
   cv.tri(x + w * 0.45, y + h, x + w * 0.78, y + h * 0.2, x + w, y + h, [96, 74, 52]);
+  // Clouds.
+  cv.circle(x + 90, y + 22, 10, [235, 240, 244]);
+  cv.circle(x + 106, y + 18, 12, [235, 240, 244]);
+  cv.circle(x + w - 190, y + 16, 9, [235, 240, 244]);
+  cv.circle(x + w - 176, y + 12, 11, [235, 240, 244]);
+  // Road with dashes across the foreground.
   cv.fillRect(x, y + h - 26, w, 26, [72, 58, 42]);
+  cv.fillRect(x, y + h - 14, w, 3, [220, 200, 120]);
+  for (let i = 0; i < 12; i++) cv.fillRect(x + 20 + i * 78, y + h - 13, 34, 2, [72, 58, 42]);
   // Mine headframe.
   const hx = x + 58;
   const hy = y + h - 26;
@@ -296,6 +304,16 @@ function sceneMine(cv: Canvas, x: number, y: number, w: number, h: number): void
   cv.tri(x + w - 150, hy - 34, x + w - 118, hy - 52, x + w - 86, hy - 34, [150, 60, 50]);
   cv.fillRect(x + w - 76, hy - 26, 52, 26, [196, 178, 146]);
   cv.tri(x + w - 76, hy - 26, x + w - 50, hy - 40, x + w - 24, hy - 26, [150, 60, 50]);
+  // Windows + door.
+  cv.fillRect(x + w - 138, hy - 24, 10, 10, INK);
+  cv.fillRect(x + w - 116, hy - 24, 10, 10, INK);
+  cv.fillRect(x + w - 66, hy - 18, 10, 10, INK);
+  cv.fillRect(x + w - 44, hy - 18, 10, 10, INK);
+  // Two small workers near the headframe.
+  cv.circle(hx + 78, hy - 20, 4, INK);
+  cv.fillRect(hx + 75, hy - 16, 6, 14, INK);
+  cv.circle(hx + 100, hy - 20, 4, INK);
+  cv.fillRect(hx + 97, hy - 16, 6, 14, INK);
   // Fence posts.
   for (let i = 0; i < 9; i++) cv.fillRect(x + 130 + i * 34, hy - 12, 3, 12, INK);
   cv.hline(x + 128, hy - 10, 280, INK, 2);
@@ -308,6 +326,12 @@ function sceneJet(cv: Canvas, x: number, y: number, w: number, h: number): void 
   for (let i = 0; i < 4; i++) {
     cv.fillRect(x + 20 + i * 110, y + h * 0.72 + (i % 2) * 8, 46, 3, [140, 180, 205]);
   }
+  // Clouds + a distant ship on the horizon.
+  cv.circle(x + 210, y + 6, 6, [235, 240, 244]);
+  cv.circle(x + 222, y + 4, 7, [235, 240, 244]);
+  cv.circle(x + 300, y + 8, 5, [235, 240, 244]);
+  cv.fillRect(x + 250, y + h * 0.62 - 8, 34, 6, [90, 90, 96]);
+  cv.fillRect(x + 262, y + h * 0.62 - 14, 3, 6, [90, 90, 96]);
   // Jet silhouette, bolder: fuselage, nose, tail fin, swept wings.
   const jx = x + 24;
   const jy = y + 6;
@@ -337,7 +361,12 @@ function sceneWhiteHouse(cv: Canvas, x: number, y: number, w: number, h: number)
   cv.tri(bx - 6, by - 24, bx + 78, by - 34, bx + 162, by - 24, [200, 60, 55]);
   for (let i = 0; i < 5; i++) cv.fillRect(bx + 12 + i * 30, by - 22, 6, 22, [190, 182, 166]);
   cv.fillRect(bx + 70, by - 14, 16, 14, INK);
-  // Flag on a short pole beside the roofline.
+  // Tree flanking the building (left only; the flag flies on the right).
+  cv.fillRect(bx - 26, by - 14, 4, 14, [96, 70, 40]);
+  cv.circle(bx - 24, by - 20, 9, [52, 110, 70]);
+  // Windows.
+  cv.fillRect(bx + 26, by - 18, 8, 8, INK);
+  cv.fillRect(bx + 120, by - 18, 8, 8, INK);
   cv.vline(bx + 170, by - 34, 16, INK, 2);
   cv.fillRect(bx + 172, by - 34, 24, 12, RED);
   cv.fillRect(bx + 172, by - 30, 24, 2, [240, 240, 240]);
@@ -360,8 +389,15 @@ function sceneTunnel(cv: Canvas, x: number, y: number, w: number, h: number): vo
   cv.circle(tx - 34, y + h - 26, 6, GREY);
   cv.circle(tx - 14, y + h - 30, 7, [150, 148, 142]);
   cv.circle(tx + 12, y + h - 26, 5, GREY);
+  // Pine trees on the hills + a warning sign by the road.
+  cv.tri(x + 26, y + h - 8, x + 34, y + h - 26, x + 42, y + h - 8, [30, 90, 55]);
+  cv.tri(x + 46, y + h - 8, x + 54, y + h - 24, x + 62, y + h - 8, [30, 90, 55]);
+  cv.tri(x + w - 52, y + h - 8, x + w - 44, y + h - 24, x + w - 36, y + h - 8, [30, 90, 55]);
+  cv.fillRect(tx + 78, y + h - 22, 3, 14, INK);
+  cv.tri(tx + 70, y + h - 22, tx + 88, y + h - 22, tx + 79, y + h - 32, [240, 180, 40]);
   // Road.
   cv.fillRect(x, y + h - 8, w, 8, [40, 40, 42]);
+  cv.fillRect(x + w / 2 - 40, y + h - 6, 80, 3, [230, 200, 60]);
   cv.fillRect(x + w / 2 - 40, y + h - 6, 80, 3, [230, 200, 60]);
 }
 function sceneArtefacts(cv: Canvas, x: number, y: number, w: number, h: number): void {
@@ -374,8 +410,11 @@ function sceneArtefacts(cv: Canvas, x: number, y: number, w: number, h: number):
   cv.circle(px, py - 15, 9, [168, 120, 78]);
   cv.fillRect(px - 9, py - 24, 18, 10, [168, 120, 78]);
   cv.fillRect(px - 13, py - 24, 26, 3, [140, 98, 60]);
-  // Stones.
-  cv.circle(x + 34, py - 4, 6, [120, 112, 100]);
+  // Second smaller pot + a broken column (ruin) on the left.
+  cv.circle(px + 58, py - 10, 7, [150, 108, 70]);
+  cv.fillRect(px + 52, py - 16, 12, 7, [150, 108, 70]);
+  cv.fillRect(x + 96, py - 22, 10, 22, [200, 190, 170]);
+  cv.fillRect(x + 92, py - 24, 18, 3, [200, 190, 170]);
   cv.circle(x + 52, py - 3, 4, [140, 132, 118]);
   cv.circle(x + w - 40, py - 4, 7, [120, 112, 100]);
   cv.circle(x + w - 60, py - 3, 4, [140, 132, 118]);
@@ -410,10 +449,10 @@ const SMALL: Story[] = [
     scene: sceneJet,
   },
   {
-    kicker: "WASHINGTON",
-    headline: "Trump names Waltz as press secretary",
-    body: "President Donald Trump has named Mike Waltz, the US ambassador to the United Nations, as his next White House press secretary from 1 January 2027.",
-    source: "Source: AP - 6 December 2026",
+    kicker: "NEW YORK",
+    headline: "Mangione asks judge for 25-year maximum",
+    body: "Luigi Mangione, who admitted killing UnitedHealthcare chief Brian Thompson, has asked a US judge for no more than 25 years in prison. Prosecutors are seeking life.",
+    source: "Source: The Guardian - 6 December 2026",
     scene: sceneWhiteHouse,
   },
   {
